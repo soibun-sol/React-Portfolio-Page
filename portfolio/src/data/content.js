@@ -106,6 +106,8 @@ export const labProjects = [
 export const stories = [
   {
     title: 'Three firewall bugs stacked on top of each other',
+    tag: 'NETWORK',
+    status: 'RESOLVED',
     skill: 'Network troubleshooting',
     problem:
       'After a rebuild, the lab VLAN that was supposed to be isolated could still reach the management network.',
@@ -118,6 +120,8 @@ export const stories = [
   },
   {
     title: 'Monitoring was down for 33 days and nothing alerted',
+    tag: 'MONITORING',
+    status: 'RESOLVED',
     skill: 'Layered diagnosis · owning a mistake',
     problem:
       'My monitoring VM stopped answering ping, but the hypervisor said it was running.',
@@ -130,6 +134,8 @@ export const stories = [
   },
   {
     title: 'A one-character typo that would have filtered nothing',
+    tag: 'CHANGE MGMT',
+    status: 'PREVENTED',
     skill: 'Change management',
     problem:
       'I was adding a firewall ruleset to the home WiFi VLAN, which also carries our security cameras, so I treat it like production.',
@@ -142,6 +148,8 @@ export const stories = [
   },
   {
     title: 'The dashboard said 85% memory. It was 33%.',
+    tag: 'MONITORING',
+    status: 'RESOLVED',
     skill: 'Checking the data before acting',
     problem:
       'Grafana showed the monitoring VM near 85% memory, which made it look like it needed more RAM.',
@@ -212,8 +220,33 @@ export const devProjects = [
   {
     title: 'TrailTrekker.io',
     body:
-      'A team-built full-stack app for finding hiking trails by location and difficulty,, built with a small team.',
+      'A team-built full-stack app for finding hiking trails by location and difficulty, built with a small team.',
     tags: ['React', 'Node.js', 'Team project'],
     links: [{ label: 'Code', href: 'https://github.com/abbylemieux/trailTrekker.io' }],
   },
+];
+
+export const ticker = [
+  ['network', 'ok', 'good'],
+  ['proxmox quorum', 'ok', 'good'],
+  ['prometheus', 'up', 'good'],
+  ['freeipa', 'up', 'good'],
+  ['alert rules', '8 loaded', 'warn'],
+  ['status', 'open to work', 'warn'],
+];
+
+export const terminal = [
+  { cmd: 'whoami' },
+  { out: 'keegan-hinton', bright: true },
+  { cmd: 'systemctl status homelab' },
+  { status: 'homelab.service:', state: 'active (running)' },
+  { out: '  incidents  38 logged, 17 root-caused' },
+  { out: '  changes    diff-reviewed, auto-rollback' },
+];
+
+export const panels = [
+  { label: 'VLANS ISOLATED', value: '3', sub: 'management · wifi · lab' },
+  { label: 'PROXMOX NODES', value: '2', sub: 'clustered, quorate' },
+  { label: 'ALERT RULES', spark: true, sub: '8 rules, routed by severity' },
+  { label: 'IDENTITY', word: 'FreeIPA', sub: 'LDAP · Kerberos · DNS · CA' },
 ];
