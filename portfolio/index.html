@@ -2,11 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Keegan Hinton's Portfolio</title>
+    <title>Keegan Hinton | IT Specialist &amp; Linux Sysadmin</title>
+    <meta
+      name="description"
+      content="Keegan Hinton: IT Specialist and Linux sysadmin candidate. A documented homelab with VLANs, Proxmox, Prometheus/Grafana monitoring, FreeIPA and Ansible, plus years of lead field-service troubleshooting."
+    />
+    <meta name="theme-color" content="#0e1217" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Keegan Hinton | IT Specialist & Linux Sysadmin" />
+    <meta property="og:description" content="A homelab run like production: segmented network, virtualization, monitoring, identity and configuration as code." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
+    <!-- Static copy of the contact form so Netlify Forms detects it at deploy time -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+    <noscript>This site needs JavaScript enabled.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,29 +1,30 @@
-import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import About from './pages/about';
-import Header from './components/header';
-import Footer from './components/footer';
-import Contact from './pages/contact';
-import Portfolio from './pages/portfolio';
-import './App.css';
-import '../src/styles/resetStyles.css';
-function App() {
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import About from './pages/About';
+import Homelab from './pages/Homelab';
+import Experience from './pages/Experience';
+import Projects from './pages/Projects';
+import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
+
+export default function App() {
   return (
-    <div className="content" style={{ minHeight: "100vh", width: "100vw" }}>
-    <Router>
-      < Header />
-      <main className= "style">
-      <Routes>
-        <Route path="/" element={<About />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-      </Routes>
+    <BrowserRouter>
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<About />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/homelab" element={<Homelab />} />
+          <Route path="/experience" element={<Experience />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/portfolio" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
-      < Footer />
-    </Router>
-    </div>
+      <Footer />
+    </BrowserRouter>
   );
 }
-
-export default App;
