@@ -1,35 +1,40 @@
+# Keegan Hinton: Portfolio
 
-  # ReadME Generator
+Personal site for IT Specialist / Linux Systems Administrator roles. It covers my homelab
+(segmented network, Proxmox cluster, Prometheus/Grafana monitoring, FreeIPA, Ansible), incident
+write-ups, work history and a few development projects.
 
-  ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+**Live site:** https://keegan-hinton-portfolio-project.netlify.app/
 
-  ## Description
-  description of your project will go here
+## Stack
 
-  ## Table of Contents
-  - [Installation](#installation)
-  - [Usage](#usage)
-  - [Contributors](#contributors)
-  - [Tests](#tests)
-  - [License](#license)
-  - [Questions](#questions)
+- React 19 + React Router, built with Vite
+- Plain CSS, no UI framework
+- Hosted on Netlify. Build, SPA routing and security headers are in `portfolio/netlify.toml`
+- Contact form uses Netlify Forms (a static copy of the form in `index.html` lets Netlify detect it)
 
-  ## Installation
-  There are no installs for this! All you have to do is visit the deployed netlify link here: https://keegan-hinton-portfolio-project.netlify.app/
+## Run locally
 
-  ## Usage
-  To use this appliction simply visit the deployed link!
+```bash
+cd portfolio
+npm install
+npm run dev      # http://localhost:5173
+npm run lint
+npm run build    # outputs to portfolio/dist
+```
 
-  ## Contributors
-  Keegan Hinton
+## Editing content
 
-  ## Tests
-  no tests necesary
+All site copy lives in `portfolio/src/data/content.js`. Components only handle layout.
 
-  ## License
-   ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-     This project contains a [MIT](https://opensource.org/licenses/MIT) license.
+Public-site rule: never add internal IPs, hostnames, domain/realm names, switch port maps,
+usernames or firmware versions.
 
-  ## Questions
-  Github: [soibun_sol](https://github.com/soibun_sol)
-  Email: Khinton386@gmail.com
+## Deployment
+
+Netlify site settings: **Base directory** `portfolio`. Pushing to `main` triggers a production deploy,
+and other branches can get deploy previews.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
