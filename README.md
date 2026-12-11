@@ -4,7 +4,7 @@ Personal site for IT Specialist / Linux Systems Administrator roles. It covers m
 (segmented network, Proxmox cluster, Prometheus/Grafana monitoring, FreeIPA, Ansible), incident
 write-ups, work history and a few development projects.
 
-**Live site:** https://keegan-hinton-portfolio-project.netlify.app/
+**Live site:** https://keegan-hinton-it.netlify.app/
 
 ## Stack
 
