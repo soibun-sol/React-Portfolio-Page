@@ -11,7 +11,7 @@ export const profile = {
   summary:
     'I troubleshoot systems for a living. I spent four years as a lead field service technician, as the person called in when a job went sideways, and I now build and run a multi-VLAN homelab with virtualization, monitoring, centralized identity and configuration management. I document all of it the way a team would expect: changes reviewed, incidents written up, root causes found.',
   lookingFor:
-    'IT Specialist, Linux Systems Administrator and NOC roles. Longer term, DevOps and DevSecOps.',
+    'I’m looking for IT Specialist, Linux sysadmin or NOC roles. Longer term, I want to move into DevOps and DevSecOps.',
 };
 
 export const skills = [
@@ -64,7 +64,7 @@ export const labProjects = [
     points: [
       'QEMU guest agent for clean shutdowns and accurate guest reporting',
       'Read-only, least-privilege API token for monitoring',
-      'Decommissioned services that no longer earned their resources',
+      'Shut down services that weren’t worth the resources they used',
     ],
   },
   {
@@ -116,7 +116,7 @@ export const stories = [
     fix:
       'I corrected the hook direction, added the stateful rule, and built a separate router-bound ruleset that still allows DHCP and DNS. Reviewing the diff, I also caught a syntax slip that would have accepted everything.',
     lesson:
-      'Six-test isolation matrix passed. Now I write the test plan first and run it after every change, not just at the end.',
+      'All six isolation tests passed. Now I write the test plan first and run it after every change, not just at the end.',
   },
   {
     title: 'Monitoring was down for 33 days and nothing alerted',
@@ -128,7 +128,7 @@ export const stories = [
     diagnosis:
       'The router reported "host unreachable", and the hypervisor’s ARP table had no entry for the VM, so this wasn’t a firewall drop. tcpdump on the VM’s virtual interface showed traffic arriving and nothing leaving: the guest OS wasn’t running. The console showed it waiting at a disk-encryption passphrase prompt after a reboot 33 days earlier.',
     fix:
-      'Unlocking it took a minute. The real problem was that the system that sends alerts was the system that was down.',
+      'Unlocking it took a minute. What bothered me more was that nothing alerted me, because the system that sends alerts was the one that was down.',
     lesson:
       'It was my mistake: I enabled encryption without planning for unattended reboots. My plan is start-on-boot, a remote unlock method, and an external dead man’s switch that alerts when monitoring goes quiet.',
   },
@@ -158,7 +158,7 @@ export const stories = [
     fix:
       'I deployed node_exporter on every host and rebuilt the dashboards on OS-level metrics that match the guest.',
     lesson:
-      'That avoided an unnecessary resource change and gave me accurate data to build host-level alerts on. Know the whole metric path before you trust a number.',
+      'I didn’t add RAM the VM never needed, and my host alerts now run on accurate data. Now I check where a number comes from before I act on it.',
   },
 ];
 
@@ -168,7 +168,7 @@ export const experience = [
     org: 'Gulfstream Glass of Volusia County',
     dates: 'Mar 2026 – Dec 2026',
     points: [
-      'Led on-site service and installation work, adding shower enclosure and mirror installations to the lead technician role.',
+      'Led on-site service and installation jobs, including shower enclosures and mirrors.',
       'Diagnosed and resolved customer issues on site as the lead technician.',
     ],
   },
@@ -220,7 +220,7 @@ export const devProjects = [
   {
     title: 'TrailTrekker.io',
     body:
-      'A team-built full-stack app for finding hiking trails by location and difficulty, built with a small team.',
+      'A full-stack app for finding hiking trails by location and difficulty, built with a small team.',
     tags: ['React', 'Node.js', 'Team project'],
     links: [{ label: 'Code', href: 'https://github.com/abbylemieux/trailTrekker.io' }],
   },

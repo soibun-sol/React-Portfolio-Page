@@ -5,9 +5,10 @@ export default function Incidents() {
     <section id="incidents" className="section wrap">
       <div className="reveal">
         <p className="kicker">{'// 02 incidents'}</p>
-        <h2>Postmortems, not excuses.</h2>
+        <h2>Things that broke, and how I fixed them.</h2>
         <p className="lead">
-          Four of the 38 issues I’ve logged, each written up as problem, diagnosis, fix and what changed afterward.
+          These are four of the 38 issues I’ve logged. Each one covers the problem, how I diagnosed it, the fix, and
+          what I changed afterward.
         </p>
       </div>
       <div className="grid-2">

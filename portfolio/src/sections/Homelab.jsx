@@ -10,9 +10,9 @@ export default function Homelab() {
             <p className="kicker">{'// 01 homelab'}</p>
             <h2>A homelab with a change process.</h2>
             <p className="lead">
-              Built to learn sysadmin work the way it’s done on the job. The home WiFi VLAN carries our security
-              cameras, so every change gets a diff review and an automatic rollback timer. All of it lives in a
-              Git-versioned knowledge base.
+              I built this lab to learn sysadmin work the way it’s done on the job. Our home security cameras run on
+              the WiFi network, so every change gets a diff review and an automatic rollback timer first. I document
+              all of it in a knowledge base I keep in Git.
             </p>
           </div>
           <div className="stack">

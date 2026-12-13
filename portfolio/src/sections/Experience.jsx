@@ -5,9 +5,9 @@ export default function Experience() {
     <section id="experience" className="section wrap">
       <div className="reveal">
         <p className="kicker">{'// 03 experience'}</p>
-        <h2>The escalation point, years before IT.</h2>
+        <h2>Where my troubleshooting started.</h2>
         <p className="lead">
-          Diagnosing on site, leading crews, training new techs and keeping my manager informed while problems were
+          I diagnosed problems on site, led crews, trained new techs, and kept my manager updated while problems were
           still unfolding.
         </p>
       </div>

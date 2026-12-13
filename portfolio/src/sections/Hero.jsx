@@ -36,8 +36,9 @@ export default function Hero() {
             On call by nature. <span>Documented by habit.</span>
           </h1>
           <p className="lead rise" style={{ animationDelay: '0.25s' }}>
-            Four years as the lead field technician called in when a job went sideways. Now a homelab run like
-            production: segmented network, Proxmox, monitoring, FreeIPA and Ansible, with every incident written up.
+            I spent four years as a lead field service technician, the one they called when a job went wrong. Now I
+            run a homelab the way I’d run production: a segmented network, a Proxmox cluster, monitoring, FreeIPA and
+            Ansible, and I write up every incident.
           </p>
           <div className="actions rise" style={{ animationDelay: '0.4s' }}>
             <a className="btn primary" href="#homelab">See the homelab</a>

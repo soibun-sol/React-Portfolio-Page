@@ -7,8 +7,8 @@ export default function Projects() {
         <p className="kicker">{'// 04 projects & skills'}</p>
         <h2>Development background.</h2>
         <p className="lead">
-          From the UCF Coding Bootcamp. Knowing how applications are built helps when I’m the one deploying,
-          monitoring and troubleshooting them.
+          These are from the UCF Coding Bootcamp. Knowing how apps are built helps when I’m the one deploying and
+          troubleshooting them.
         </p>
       </div>
       <div className="grid-2">
@@ -37,7 +37,7 @@ export default function Projects() {
         <div className="card reveal">
           <p className="tagline">how this site ships</p>
           <p>
-            React + Vite, source on GitHub. A push to <code>main</code> triggers a Netlify build; config, SPA routing and
+            The site is built with React and Vite, and the source is on GitHub. A push to <code>main</code> triggers a Netlify build; config, SPA routing and
             security headers live in <code>netlify.toml</code>. Fonts are self-hosted, and the contact form runs on Netlify
             Forms, so there’s no server to patch.
           </p>
