@@ -26,6 +26,15 @@ export default function Homelab() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+                {p.links && (
+                  <div className="links">
+                    {p.links.map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+                        {l.label} →
+                      </a>
+                    ))}
+                  </div>
+                )}
               </article>
             ))}
           </div>
