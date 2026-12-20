@@ -9,7 +9,7 @@ export const profile = {
   email: 'Khinton386@gmail.com',
   github: 'https://github.com/soibun-sol',
   summary:
-    'I troubleshoot systems for a living. I spent four years as a lead field service technician, as the person called in when a job went sideways, and I now build and run a multi-VLAN homelab with virtualization, monitoring, centralized identity and configuration management. I document all of it the way a team would expect: changes reviewed, incidents written up, root causes found.',
+    'I troubleshoot systems for a living. I spent four years as a lead field service technician, as the person called in when a job went sideways, and I now build and run a multi-VLAN homelab with virtualization, monitoring, centralized identity (FreeIPA and a Windows Active Directory domain) and configuration management. I document all of it the way a team would expect: changes reviewed, incidents written up, root causes found.',
   lookingFor:
     'I’m looking for IT Specialist, Linux sysadmin or NOC roles. Longer term, I want to move into DevOps and DevSecOps.',
 };
@@ -30,6 +30,10 @@ export const skills = [
   {
     group: 'Identity & Security',
     items: ['FreeIPA', 'LDAP', 'Kerberos', 'Internal PKI / CA', 'fail2ban / nftables', 'SSH key auth', 'Least-privilege RBAC', 'LUKS encryption'],
+  },
+  {
+    group: 'Windows & Active Directory',
+    items: ['Windows Server 2025', 'Active Directory', 'Group Policy', 'NTFS / SMB file shares', 'Windows 11', 'RSAT', 'PowerShell'],
   },
   {
     group: 'Automation & Tooling',
@@ -89,6 +93,20 @@ export const labProjects = [
       'Offline backup of the CA key',
       'Next step: enrolling the lab hosts as clients for central SSH login',
     ],
+  },
+  {
+    title: 'Windows Active Directory domain',
+    tags: ['Windows Server 2025', 'Active Directory', 'Group Policy', 'PowerShell'],
+    body:
+      'A Windows Server 2025 domain controller and a domain-joined Windows 11 workstation, run the way a help desk would: OUs with admin accounts kept apart from staff, Group Policy for workstation security, department file shares, and the everyday tickets worked end to end.',
+    points: [
+      'Help desk group delegated password-reset and unlock rights only, tested both ways',
+      'Group Policy baseline, RDP access by preference, a department-only policy via security filtering',
+      'File shares built on AGDLP groups with access-based enumeration and drive maps by group',
+      'Drills: lockouts traced to the source PC, onboarding, offboarding, a broken domain trust repaired',
+      'Admin tasks automated in PowerShell, published on GitHub',
+    ],
+    links: [{ label: 'PowerShell scripts', href: 'https://github.com/soibun-sol/windows-admin' }],
   },
   {
     title: 'Host hardening and configuration as code',
@@ -166,7 +184,7 @@ export const experience = [
   {
     role: 'Lead Service Technician',
     org: 'Gulfstream Glass of Volusia County',
-    dates: 'Mar 2026 – Dec 2026',
+    dates: 'May 2026 – Dec 2026',
     points: [
       'Led on-site service and installation jobs, including shower enclosures and mirrors.',
       'Diagnosed and resolved customer issues on site as the lead technician.',
@@ -175,7 +193,7 @@ export const experience = [
   {
     role: 'Lead Service Technician',
     org: 'Dovi Windows & Doors',
-    dates: 'Aug 2022 – Feb 2026',
+    dates: 'Aug 2022 – May 2026',
     points: [
       'Led field crews: one technician on a typical day, up to three on larger projects.',
       'Completed 3–7 on-site service appointments a day, diagnosing and resolving problems in front of the customer.',
@@ -231,6 +249,7 @@ export const ticker = [
   ['proxmox quorum', 'ok', 'good'],
   ['prometheus', 'up', 'good'],
   ['freeipa', 'up', 'good'],
+  ['active directory', 'up', 'good'],
   ['alert rules', '8 loaded', 'warn'],
   ['status', 'open to work', 'warn'],
 ];
