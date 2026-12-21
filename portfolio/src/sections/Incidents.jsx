@@ -7,7 +7,7 @@ export default function Incidents() {
         <p className="kicker">{'// 02 incidents'}</p>
         <h2>Things that broke, and how I fixed them.</h2>
         <p className="lead">
-          These are four of the 38 issues I’ve logged. Each one covers the problem, how I diagnosed it, the fix, and
+          These are four of the 57 issues I’ve logged. Each one covers the problem, how I diagnosed it, the fix, and
           what I changed afterward.
         </p>
       </div>
