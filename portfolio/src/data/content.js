@@ -44,8 +44,8 @@ export const skills = [
 export const labStats = [
   { value: '3', label: 'VLANs, isolated by stateful firewall rules' },
   { value: '2', label: 'node Proxmox VE cluster' },
-  { value: '8', label: 'Prometheus alert rules, routed by severity' },
-  { value: '38', label: 'issues logged, 17 with full root-cause write-ups' },
+  { value: '11', label: 'Prometheus alert rules, routed by severity' },
+  { value: '57', label: 'issues logged, 22 with full root-cause write-ups' },
 ];
 
 export const labProjects = [
@@ -75,23 +75,27 @@ export const labProjects = [
     title: 'Monitoring and alerting stack',
     tags: ['Prometheus', 'Grafana', 'Alertmanager', 'Docker Compose'],
     body:
-      'Prometheus, Grafana and Alertmanager in Docker Compose, scraping node_exporter on every host plus the Proxmox API. Eight alert rules cover node down, memory, disk, CPU, load, NIC errors and unexpected reboots, and they route by severity to push notifications on my phone.',
+      'Prometheus, Grafana and Alertmanager in Docker Compose, scraping node_exporter on the Linux hosts, windows_exporter on the Windows servers, and the Proxmox API. Eleven alert rules cover Linux and Windows hosts going down, memory, disk, thin-pool capacity, CPU, load, NIC errors and unexpected reboots, and they route by severity to push notifications on my phone.',
     points: [
       'Rebuilt memory panels on OS-level metrics after finding the hypervisor view counted cache as used',
       'Each alert has a deliberate "for:" duration, so brief spikes don’t page',
       'Rules validated with promtool before every hot reload',
+      'Fixed a false memory alarm on the Windows VMs by measuring inside the guest instead of trusting the hypervisor',
+      'Tested end to end: stopped an exporter on purpose and watched the alert reach my phone',
     ],
     image: true,
   },
   {
     title: 'Centralized identity with FreeIPA',
-    tags: ['FreeIPA', 'LDAP', 'Kerberos', 'DNS', 'PKI'],
+    tags: ['FreeIPA', 'LDAP', 'Kerberos', 'AD trust', 'HBAC'],
     body:
-      'FreeIPA on Rocky Linux 9 provides an LDAP directory, a Kerberos KDC, integrated DNS and an internal certificate authority. It’s the Linux counterpart to Active Directory.',
+      'FreeIPA on Rocky Linux 9 provides an LDAP directory, a Kerberos KDC, integrated DNS and an internal certificate authority. It’s the Linux counterpart to Active Directory, and it now trusts my AD domain, so AD users can sign in to Linux servers that FreeIPA manages.',
     points: [
       'Separate day-to-day admin account; the built-in admin is reserved',
       'Offline backup of the CA key',
-      'Next step: enrolling the lab hosts as clients for central SSH login',
+      'First client enrolled; logins controlled by host-based access rules and sudo rules, with the default allow-all rule switched off',
+      'Forest trust with Active Directory: an AD group mapped into FreeIPA rules, tested before going live',
+      'Fixed directory logins in an unprivileged container by mapping its user ID ranges',
     ],
   },
   {
@@ -105,6 +109,8 @@ export const labProjects = [
       'File shares built on AGDLP groups with access-based enumeration and drive maps by group',
       'Drills: lockouts traced to the source PC, onboarding, offboarding, a broken domain trust repaired',
       'Admin tasks automated in PowerShell, published on GitHub',
+      'A Rocky Linux server joined to the domain with realmd and SSSD, with SSH and sudo limited to one AD group',
+      'Domain controller backed up and proven with an isolated test restore',
     ],
     links: [{ label: 'PowerShell scripts', href: 'https://github.com/soibun-sol/windows-admin' }],
   },
@@ -250,7 +256,7 @@ export const ticker = [
   ['prometheus', 'up', 'good'],
   ['freeipa', 'up', 'good'],
   ['active directory', 'up', 'good'],
-  ['alert rules', '8 loaded', 'warn'],
+  ['alert rules', '11 loaded', 'warn'],
   ['status', 'open to work', 'warn'],
 ];
 
@@ -259,7 +265,7 @@ export const terminal = [
   { out: 'keegan-hinton', bright: true },
   { cmd: 'systemctl status homelab' },
   { status: 'homelab.service:', state: 'active (running)' },
-  { out: '  incidents  38 logged, 17 root-caused' },
+  { out: '  incidents  57 logged, 22 root-caused' },
   { out: '  changes    diff-reviewed, auto-rollback' },
 ];
 
